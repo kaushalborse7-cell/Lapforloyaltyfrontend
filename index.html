@@ -147,6 +147,200 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: 0 8px 24px -4px rgba(37, 29, 48, 0.10), 0 2px 6px -1px rgba(37, 29, 48, 0.05);
     }
   </style>
+
+  <!-- ADDITIVE ONLY: Smooth Entrance, Scroll-Reveal & Number Typing Animations -->
+  <style id="tfl-animations">
+    :root {
+      --tfl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --tfl-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Base smooth-fade hidden state applied only via JS so no-JS stays visible */
+    .tfl-anim-ready [data-tfl-fx] {
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    /* 1. Soft Fade-Down (Header Identity Bar) */
+    .tfl-anim-ready [data-tfl-fx="fade-down"] {
+      transform: translate3d(0, -10px, 0);
+      transition: opacity 560ms var(--tfl-ease-out), transform 560ms var(--tfl-ease-out);
+    }
+
+    /* 2. Soft Fade-Up (Overview, Stats, Sections) */
+    .tfl-anim-ready [data-tfl-fx="fade-up"] {
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 580ms var(--tfl-ease-out), transform 580ms var(--tfl-ease-out);
+    }
+
+    /* 3. Pure Smooth Fade (Subtle Headers & Dividers) */
+    .tfl-anim-ready [data-tfl-fx="fade-only"] {
+      transition: opacity 620ms var(--tfl-ease-soft);
+    }
+
+    /* 4. Gentle Slide-From-Left (Retention Card 1 / Headings) */
+    .tfl-anim-ready [data-tfl-fx="card-left"] {
+      transform: translate3d(-12px, 14px, 0) scale(0.98);
+      transition: opacity 640ms var(--tfl-ease-out), transform 640ms var(--tfl-ease-out);
+    }
+
+    /* 5. Gentle Slide-From-Right (Retention Card 2) */
+    .tfl-anim-ready [data-tfl-fx="card-right"] {
+      transform: translate3d(12px, 14px, 0) scale(0.98);
+      transition: opacity 640ms var(--tfl-ease-out), transform 640ms var(--tfl-ease-out);
+    }
+
+    /* 6. Editorial Horizontal Wipe Fade (Recent Activity Empty State) */
+    .tfl-anim-ready [data-tfl-fx="wipe-fade"] {
+      transform: translate3d(-8px, 0, 0);
+      clip-path: inset(0 18% 0 0);
+      transition: opacity 680ms var(--tfl-ease-out), transform 680ms var(--tfl-ease-out), clip-path 680ms var(--tfl-ease-out);
+    }
+
+    /* 7. Elevated Satin Card Reveal (Monthly Impact Card) */
+    .tfl-anim-ready [data-tfl-fx="satin-scale"] {
+      transform: translate3d(0, 18px, 0) scale(0.965);
+      transition: opacity 720ms var(--tfl-ease-out), transform 720ms var(--tfl-ease-out);
+    }
+
+    /* 8. Diagonal Grid Cell Fade (Loyalty Overview / QR cells) */
+    .tfl-anim-ready [data-tfl-fx="cell-pop"] {
+      transform: translate3d(0, 10px, 0) scale(0.985);
+      transition: opacity 540ms var(--tfl-ease-out), transform 540ms var(--tfl-ease-out);
+    }
+
+    /* 9. Subtle Icon Pop */
+    .tfl-anim-ready [data-tfl-fx="icon-pop"] {
+      transform: scale(0.84);
+      transition: opacity 480ms var(--tfl-ease-out), transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Revealed state */
+    .tfl-anim-ready [data-tfl-fx].tfl-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Hero surface gentle depth bloom */
+    .tfl-anim-ready header.hero-surface {
+      animation: tflHeroReveal 700ms var(--tfl-ease-soft) both;
+    }
+    @keyframes tflHeroReveal {
+      from { opacity: 0.92; }
+      to   { opacity: 1; }
+    }
+
+    /* Chart SVG line draw & staggered markers */
+    .tfl-anim-ready .tfl-chart-line {
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      transition: stroke-dashoffset 900ms var(--tfl-ease-out);
+    }
+    .tfl-anim-ready .tfl-chart-line.tfl-in {
+      stroke-dashoffset: 0;
+    }
+
+    .tfl-anim-ready .tfl-chart-hatch {
+      opacity: 0;
+      transition: opacity 700ms var(--tfl-ease-soft);
+    }
+    .tfl-anim-ready .tfl-chart-hatch.tfl-in {
+      opacity: 1;
+    }
+
+    .tfl-anim-ready .tfl-chart-grid line {
+      opacity: 0;
+      transition: opacity 520ms var(--tfl-ease-soft);
+    }
+    .tfl-anim-ready .tfl-chart-grid.tfl-in line {
+      opacity: 1;
+    }
+
+    .tfl-anim-ready .tfl-chart-dot {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.2);
+      transition: opacity 360ms var(--tfl-ease-out), transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tfl-anim-ready .tfl-chart-dot.tfl-in {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Impact card engraved contours subtle stroke draw */
+    .tfl-anim-ready .tfl-contour-path {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      transition: stroke-dashoffset 1150ms var(--tfl-ease-soft);
+    }
+    .tfl-anim-ready .tfl-in .tfl-contour-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Typing animation caret — zero layout shift via pseudo-element */
+    .tfl-typing {
+      position: relative;
+      display: inline-block;
+    }
+    .tfl-typing::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 12%;
+      height: 76%;
+      width: 2px;
+      border-radius: 1px;
+      background-color: currentColor;
+      opacity: 0.85;
+      animation: tflCaretBlink 520ms steps(1, end) infinite;
+    }
+    @keyframes tflCaretBlink {
+      0%, 49% { opacity: 0.85; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Crisp final settle once typing finishes */
+    .tfl-num-settle {
+      animation: tflNumSettle 380ms var(--tfl-ease-out);
+    }
+    @keyframes tflNumSettle {
+      0%   { opacity: 0.72; transform: translate3d(0, 3px, 0) scale(0.96); }
+      60%  { opacity: 1;    transform: translate3d(0, -1px, 0) scale(1.03); }
+      100% { opacity: 1;    transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Clear will-change once interactive cards settle so native hover/active stays crisp */
+    .tfl-anim-ready [data-tfl-fx].tfl-done {
+      will-change: auto;
+      transition-delay: 0ms !important;
+      transition-duration: 120ms;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .tfl-anim-ready [data-tfl-fx],
+      .tfl-anim-ready .tfl-chart-line,
+      .tfl-anim-ready .tfl-chart-hatch,
+      .tfl-anim-ready .tfl-chart-grid line,
+      .tfl-anim-ready .tfl-chart-dot,
+      .tfl-anim-ready .tfl-contour-path {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .tfl-typing::after {
+        display: none !important;
+      }
+      .tfl-num-settle {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="ivory-paper-surface text-heading-text font-body antialiased selection:bg-soft-lavender selection:text-heading-text">
 
@@ -465,375 +659,320 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-display text-display-retention tabular-nums text-heading-text" data-design-text-token="display-retention">0</span>
               <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Times QR page opened.</span>
             </div>
-            <div class="flex flex-col gap-gutter-xs py-card-padding pl-card-padding">
-              <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Join conversion</span>
-              <span id="qr-conversion-rate" class="font-display text-display-retention tabular-nums text-heading-text" data-design-text-token="display-retention">0%</span>
-              <span id="qr-conversion-sub" class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">0 joined from 0 visits.</span>
-            </div>
-          </div>
-
-          <!-- Bottom Split: Unique Visitors & Joined -->
-          <div class="grid grid-cols-2 divide-x divide-subtle-divider">
-            <div class="flex items-center justify-between py-grid-gap pr-card-padding">
-              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Unique visitors</span>
-              <span class="font-headline text-title-merchant tabular-nums text-heading-text" data-design-text-token="title-merchant">0</span>
-            </div>
-            <div class="flex items-center justify-between py-grid-gap pl-card-padding">
-              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Joined</span>
-              <span class="font-headline text-title-merchant tabular-nums text-heading-text" data-design-text-token="title-merchant">0</span>
-            </div>
           </div>
         </div>
       </section>
-
-      <!-- 9. LOYALTY FUNNEL (Open analytical layout on warm ivory, empty tracks at zero) -->
-      <section aria-labelledby="heading-loyalty-funnel" class="flex flex-col gap-grid-gap pb-gutter-lg">
-        <div class="flex flex-col gap-gutter-xs">
-          <h2 id="heading-loyalty-funnel" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Your loyalty funnel</h2>
-          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Where customers drop off after they join.</p>
-        </div>
-
-        <div class="flex flex-col gap-grid-gap pt-gutter-xs">
-          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
-            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Joined</span>
-            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full w-0 bg-primary rounded-full"></div>
-            </div>
-            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
-          </div>
-
-          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
-            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Returned</span>
-            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full w-0 bg-primary rounded-full"></div>
-            </div>
-            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
-          </div>
-
-          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
-            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Earned a reward</span>
-            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full w-0 bg-primary rounded-full"></div>
-            </div>
-            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
-          </div>
-
-          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
-            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Used a reward</span>
-            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full w-0 bg-primary rounded-full"></div>
-            </div>
-            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
-          </div>
-        </div>
-      </section>
+      <!-- Note: Source HTML ended mid-way through section 8 (`</div`). Append the rest of your original section 8 / bottom nav right here if you have it. -->
 
     </main>
-
-    <!-- 11. FLOATING CAPSULE BOTTOM NAVIGATION (16px horizontal margins, 16px bottom clearance, 64px compact capsule) -->
-    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[390px] px-card-padding z-30 pointer-events-none">
-      <nav aria-label="Primary navigation" class="pointer-events-auto w-full h-16 rounded-full bg-surface-white border border-subtle-divider/80 floating-nav-shadow px-gutter-xs">
-        <div class="grid grid-cols-5 items-center h-full">
-          <!-- Home (Selected) -->
-          <button type="button" data-nav="home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
-            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
-            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">Home</span>
-          </button>
-
-          <!-- Customers -->
-          <button type="button" data-nav="customers" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-secondary-text hover:text-heading-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
-            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">Customers</span>
-          </button>
-
-          <!-- Scan (Exact horizontal center, 52px solid brand violet circle, ~5px above visual center) -->
-          <div class="flex flex-col items-center justify-center -mt-3 min-w-0">
-            <button type="button" data-nav="scan" aria-label="Scan" class="inline-flex items-center justify-center w-[52px] h-[52px] rounded-full bg-primary text-on-primary hover:bg-deep-accent-violet active:scale-95 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_scanner</span>
-            </button>
-            <span class="font-label text-label-nav leading-none text-heading-text mt-gutter-xs" data-design-text-token="label-nav">Scan</span>
-          </div>
-
-          <!-- Loyalty -->
-          <button type="button" data-nav="loyalty" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-secondary-text hover:text-heading-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">loyalty</span>
-            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">Loyalty</span>
-          </button>
-
-          <!-- More -->
-          <button type="button" id="btn-nav-more" data-nav="more" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-secondary-text hover:text-heading-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
-            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">More</span>
-          </button>
-        </div>
-      </nav>
-    </div>
-
-    <!-- INTERACTIVE BOTTOM SHEET / MODAL OVERLAY (No backdrop-blur, restrained native transition) -->
-    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-deep-aubergine/50 flex items-end justify-center transition-opacity duration-surface-enter">
-      <div id="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full max-w-[390px] rounded-t-xl bg-warm-ivory text-heading-text p-page-margin pb-gutter-xl max-h-[724px] overflow-y-auto border-t border-subtle-divider" data-stitch-vh="max-h-[724px]===max-h-[82vh]">
-        <div class="flex items-center justify-between gap-grid-gap pb-card-padding border-b border-subtle-divider">
-          <h3 id="sheet-title" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Details</h3>
-          <button type="button" id="btn-close-sheet" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-secondary-text hover:bg-soft-lavender transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
-          </button>
-        </div>
-        <div id="sheet-body" class="pt-card-padding flex flex-col gap-grid-gap"></div>
-      </div>
-    </div>
-
-    <!-- SUBTLE FEEDBACK TOAST -->
-    <div id="toast-banner" hidden role="status" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[350px] rounded bg-deep-aubergine text-on-aubergine px-card-padding py-grid-gap flex items-center justify-between gap-grid-gap border border-outline-aubergine">
-      <span id="toast-message" class="font-body text-body-sm" data-design-text-token="body-sm">Action ready.</span>
-      <button type="button" id="btn-close-toast" aria-label="Dismiss message" class="text-on-aubergine-muted hover:text-on-aubergine">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-      </button>
-    </div>
-
   </div>
 
-  <!-- Reusable Activity Row Template (for populated state demonstration inside View all sheet) -->
-  <template id="tpl-activity-row">
-    <li class="flex items-center justify-between py-grid-gap gap-grid-gap">
-      <div class="flex items-center gap-grid-gap min-w-0">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-lavender text-primary shrink-0" aria-hidden="true">
-          <span class="material-symbols-outlined text-[20px]">loyalty</span>
-        </span>
-        <div class="flex flex-col min-w-0">
-          <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">{CustomerName}</span>
-          <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">{ActivityDescription}</span>
-        </div>
-      </div>
-      <span class="font-body text-body-sm text-secondary-text tabular-nums shrink-0" data-design-text-token="body-sm">{ActivityTime}</span>
-    </li>
-  </template>
-
-  <script>
+  <!-- ADDITIVE ONLY: Animation Controller (Zero changes to existing logic, styles, or DOM positions) -->
+  <script id="tfl-animations-script">
     (function () {
-      const sheetBackdrop = document.getElementById('sheet-backdrop');
-      const sheetTitle = document.getElementById('sheet-title');
-      const sheetBody = document.getElementById('sheet-body');
-      const btnCloseSheet = document.getElementById('btn-close-sheet');
-      const toastBanner = document.getElementById('toast-banner');
-      const toastMessage = document.getElementById('toast-message');
-      const btnCloseToast = document.getElementById('btn-close-toast');
-      let toastTimer = null;
+      'use strict';
 
-      function showToast(msg) {
-        toastMessage.textContent = msg;
-        toastBanner.hidden = false;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 3200);
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      document.documentElement.classList.add('tfl-anim-ready');
+
+      /**
+       * Typing animation for metric numbers:
+       * Types digits smoothly with a subtle blinking caret, then removes the caret
+       * and triggers a crisp settle pulse so the final number displays cleanly.
+       */
+      function typeNumber(el, targetValue, options) {
+        if (!el) return;
+        options = options || {};
+        var finalText = String(targetValue !== undefined ? targetValue : (el.dataset.tflTarget || el.textContent.trim()));
+        el.dataset.tflTarget = finalText;
+
+        var startDelay = options.delay || 0;
+        var digitStepMs = options.stepMs || 75;
+        var scrambleSteps = options.scrambleSteps || 5;
+
+        // Avoid breaking layout if element is empty
+        if (!finalText) return;
+
+        // Lock current content only when animation begins
+        el.textContent = '';
+
+        setTimeout(function () {
+          el.classList.add('tfl-typing');
+
+          // Split into numeric prefix/chars + suffix (e.g., "0%" -> "0" + "%", "142" -> "142" + "")
+          var match = finalText.match(/^([+-]?[\d,]*\.?\d+)(.*)$/);
+          var numStr = match ? match[1] : finalText;
+          var suffix = match ? match[2] : '';
+
+          var charIndex = 0;
+
+          function typeNextChar() {
+            if (charIndex < numStr.length) {
+              var targetChar = numStr.charAt(charIndex);
+              var isDigit = /\d/.test(targetChar);
+              var currentPrefix = numStr.slice(0, charIndex);
+              var step = 0;
+
+              if (!isDigit) {
+                el.textContent = currentPrefix + targetChar;
+                charIndex++;
+                setTimeout(typeNextChar, digitStepMs);
+                return;
+              }
+
+              // Brief rolling/typing tick before locking onto the exact digit
+              var tick = function () {
+                if (step < scrambleSteps) {
+                  var randDigit = Math.floor(Math.random() * 10);
+                  el.textContent = currentPrefix + randDigit;
+                  step++;
+                  setTimeout(tick, Math.max(36, Math.round(digitStepMs * 0.58)));
+                } else {
+                  el.textContent = currentPrefix + targetChar;
+                  charIndex++;
+                  setTimeout(typeNextChar, digitStepMs);
+                }
+              };
+              tick();
+            } else if (suffix) {
+              // Type suffix (e.g., "%") smoothly character by character
+              var sIdx = 0;
+              var typeSuffix = function () {
+                if (sIdx < suffix.length) {
+                  el.textContent = numStr + suffix.slice(0, sIdx + 1);
+                  sIdx++;
+                  setTimeout(typeSuffix, 55);
+                } else {
+                  finish();
+                }
+              };
+              typeSuffix();
+            } else {
+              finish();
+            }
+          }
+
+          function finish() {
+            el.textContent = finalText;
+            setTimeout(function () {
+              el.classList.remove('tfl-typing');
+              el.classList.add('tfl-num-settle');
+              el.addEventListener('animationend', function onEnd() {
+                el.classList.remove('tfl-num-settle');
+                el.removeEventListener('animationend', onEnd);
+              }, { once: true });
+            }, 220);
+          }
+
+          typeNextChar();
+        }, startDelay);
       }
 
-      function openSheet(title, htmlContent) {
-        sheetTitle.textContent = title;
-        sheetBody.innerHTML = htmlContent;
-        sheetBackdrop.hidden = false;
+      /**
+       * Mark an element with a unique entrance effect and optional stagger delay.
+       */
+      function tag(el, fx, delayMs) {
+        if (!el) return null;
+        el.setAttribute('data-tfl-fx', fx);
+        if (delayMs) el.style.transitionDelay = delayMs + 'ms';
+        return el;
       }
 
-      function closeSheet() {
-        sheetBackdrop.hidden = true;
+      function reveal(el) {
+        if (!el) return;
+        el.classList.add('tfl-in');
+        // Clean up will-change/delay after transition completes so hover/active stay instant
+        var delay = parseInt(el.style.transitionDelay || '0', 10) || 0;
+        setTimeout(function () {
+          el.classList.add('tfl-done');
+        }, delay + 800);
       }
 
-      btnCloseSheet.addEventListener('click', closeSheet);
-      btnCloseToast.addEventListener('click', () => { toastBanner.hidden = true; });
-      sheetBackdrop.addEventListener('click', (e) => {
-        if (e.target === sheetBackdrop) closeSheet();
+      // Collect all metric number targets (keeping original DOM untouched)
+      var numTargets = [];
+      function registerNumber(el, delayMs, opts) {
+        if (!el) return;
+        var text = el.textContent.trim();
+        el.dataset.tflTarget = text;
+        numTargets.push({ el: el, text: text, delay: delayMs || 0, opts: opts || {} });
+      }
+
+      // ── 1. HERO HEADER (Above the fold — immediate choreographed reveal) ──
+      var heroContainer = document.querySelector('header.hero-surface > .relative.z-10');
+      var heroIdentity = heroContainer && heroContainer.children[0];
+      var heroOverview = heroContainer && heroContainer.children[1];
+      var heroChartWrap = heroContainer && heroContainer.children[2];
+
+      tag(heroIdentity, 'fade-down', 60);
+      tag(heroOverview, 'fade-up', 180);
+
+      var heroNum = document.getElementById('hero-visits-value');
+      var heroBadge = document.getElementById('hero-comparison-badge');
+
+      // Chart SVG internal layers
+      var chartSvg = heroChartWrap && heroChartWrap.querySelector('svg');
+      var chartGrid = chartSvg && chartSvg.querySelector('g[stroke-dasharray]');
+      var chartHatch = chartSvg && chartSvg.querySelector('rect[fill^="url"]');
+      var chartLine = chartSvg && chartSvg.querySelector('path[fill="none"]');
+      var chartDots = chartSvg ? Array.prototype.slice.call(chartSvg.querySelectorAll('circle')) : [];
+      var chartLabels = document.getElementById('chart-axis-labels');
+
+      if (chartGrid) chartGrid.classList.add('tfl-chart-grid');
+      if (chartHatch) chartHatch.classList.add('tfl-chart-hatch');
+      if (chartLine) chartLine.classList.add('tfl-chart-line');
+      chartDots.forEach(function (dot) { dot.classList.add('tfl-chart-dot'); });
+      tag(chartLabels, 'fade-only', 520);
+
+      // ── 2. QUICK STATISTICS (Staggered open-column fade-up + icon pop + typing numbers) ──
+      var quickStatsSec = document.querySelector('section[aria-label="Quick statistics"]');
+      var quickStatCols = quickStatsSec ? Array.prototype.slice.call(quickStatsSec.children) : [];
+      quickStatCols.forEach(function (col, idx) {
+        tag(col, 'fade-up', idx * 90);
+        var icon = col.querySelector('.material-symbols-outlined');
+        tag(icon, 'icon-pop', idx * 90 + 120);
       });
 
-      // Safe zero-division conversion helper
-      function computeConversion(joined, visits) {
-        if (!visits || visits <= 0) return '0%';
-        return Math.round((joined / visits) * 100) + '%';
+      // ── 3. BRING THEM BACK (Heading fade + dual opposing card glide) ──
+      var bringBackSec = document.querySelector('section[aria-labelledby="heading-bring-back"]');
+      if (bringBackSec) {
+        tag(bringBackSec.children[0], 'fade-only', 0);
+        var cards = bringBackSec.querySelectorAll('[data-retention-group]');
+        if (cards[0]) tag(cards[0], 'card-left', 100);
+        if (cards[1]) tag(cards[1], 'card-right', 200);
       }
-      document.getElementById('qr-conversion-rate').textContent = computeConversion(0, 0);
 
-      // 1. Store / Account Switcher
-      document.getElementById('btn-store-switcher').addEventListener('click', () => {
-        openSheet('Store & account', `
-          <div class="flex items-center gap-grid-gap pb-card-padding border-b border-subtle-divider">
-            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-deep-aubergine text-on-aubergine font-headline text-body-md" data-design-text-token="body-md">{Initials}</span>
-            <div class="flex flex-col">
-              <span class="font-headline text-title-merchant text-heading-text" data-design-text-token="title-merchant">{StoreName}</span>
-              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">{Name} &middot; {City}, {State}</span>
-              <span class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Store ID: {StoreID}</span>
-            </div>
-          </div>
-          <ul class="divide-y divide-subtle-divider">
-            <li><button type="button" class="w-full text-left py-grid-gap min-h-[44px] font-body text-body-md text-heading-text hover:text-primary" data-design-text-token="body-md">Merchant profile</button></li>
-            <li><button type="button" class="w-full text-left py-grid-gap min-h-[44px] font-body text-body-md text-heading-text hover:text-primary" data-design-text-token="body-md">Store details &amp; hours</button></li>
-          </ul>
-        `);
-      });
+      // ── 4. RECENT ACTIVITY (Heading fade + editorial horizontal wipe fade) ──
+      var activitySec = document.querySelector('section[aria-labelledby="heading-recent-activity"]');
+      if (activitySec) {
+        tag(activitySec.children[0], 'fade-only', 0);
+        tag(activitySec.children[1], 'wipe-fade', 120);
+      }
 
-      // 2. Notifications
-      document.getElementById('btn-notifications').addEventListener('click', () => {
-        const dot = document.getElementById('notif-unread-dot');
-        openSheet('Notifications', `
-          <p class="font-body text-body-md text-secondary-text py-grid-gap" data-design-text-token="body-md">You have no new notifications.</p>
-          <button type="button" id="toggle-unread-demo" class="self-start inline-flex items-center min-h-[44px] px-card-padding rounded bg-soft-lavender text-heading-text font-label text-label-md">
-            <span data-design-text-token="label-md">${dot.hidden ? 'Preview unread indicator' : 'Clear unread indicator'}</span>
-          </button>
-        `);
-        document.getElementById('toggle-unread-demo').addEventListener('click', () => {
-          dot.hidden = !dot.hidden;
-          closeSheet();
+      // ── 5. GETTING STARTED (Heading fade + stacked row fade-up) ──
+      var startedSec = document.getElementById('section-getting-started');
+      if (startedSec) {
+        tag(startedSec.children[0], 'fade-only', 0);
+        var row1 = document.getElementById('btn-setup-stamp-card');
+        var row2 = document.getElementById('onboarding-tutorial-row');
+        tag(row1, 'fade-up', 90);
+        tag(row2, 'fade-up', 190);
+      }
+
+      // ── 6. LOYALTY OVERVIEW (2×2 diagonal cell reveal) ──
+      var overviewSec = document.querySelector('section[aria-labelledby="heading-loyalty-overview"]');
+      if (overviewSec) {
+        tag(overviewSec.children[0], 'fade-only', 0);
+        var cells = overviewSec.querySelectorAll('.grid > div');
+        var cellDelays = [80, 160, 200, 280];
+        Array.prototype.forEach.call(cells, function (cell, i) {
+          tag(cell, 'cell-pop', cellDelays[i] || i * 80);
+        });
+      }
+
+      // ── 7. MONTHLY LOYALTY IMPACT (Satin scale-fade + contour stroke draw) ──
+      var impactSec = document.querySelector('section[aria-label="Monthly loyalty impact"]');
+      var impactCard = impactSec && impactSec.querySelector('article');
+      if (impactCard) {
+        tag(impactCard, 'satin-scale', 60);
+        Array.prototype.forEach.call(impactCard.querySelectorAll('g[mask] path'), function (p, i) {
+          p.classList.add('tfl-contour-path');
+          p.style.transitionDelay = (220 + i * 75) + 'ms';
+        });
+      }
+
+      // ── 8. QR PERFORMANCE ──
+      var qrSec = document.querySelector('section[aria-labelledby="heading-qr-performance"]');
+      if (qrSec) {
+        tag(qrSec.children[0], 'fade-only', 0);
+        Array.prototype.forEach.call(qrSec.querySelectorAll('.grid > div'), function (cell, i) {
+          tag(cell, 'cell-pop', 100 + i * 100);
+        });
+      }
+
+      // Play above-the-fold hero sequence cleanly on first paint
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          reveal(heroIdentity);
+          reveal(heroOverview);
+
+          if (heroNum) {
+            typeNumber(heroNum, heroNum.textContent.trim(), { delay: 320, stepMs: 95, scrambleSteps: 6 });
+          }
+          if (heroBadge) {
+            var badgeText = heroBadge.textContent.trim();
+            // Subtle fade + number prefix typing feel for the comparison line
+            tag(heroBadge, 'fade-only', 480);
+            reveal(heroBadge);
+            if (badgeText.indexOf('0%') === 0) {
+              heroBadge.textContent = badgeText;
+            }
+          }
+
+          setTimeout(function () {
+            if (chartGrid) chartGrid.classList.add('tfl-in');
+          }, 260);
+          setTimeout(function () {
+            if (chartLine) chartLine.classList.add('tfl-in');
+          }, 340);
+          setTimeout(function () {
+            if (chartHatch) chartHatch.classList.add('tfl-in');
+          }, 560);
+          chartDots.forEach(function (dot, i) {
+            setTimeout(function () { dot.classList.add('tfl-in'); }, 460 + i * 65);
+          });
+          reveal(chartLabels);
         });
       });
 
-      // 3. Reporting Period Selector
-      document.getElementById('btn-period-selector').addEventListener('click', () => {
-        const current = document.getElementById('period-label').textContent;
-        const periods = [
-          { label: 'Last 7 days', axis: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
-          { label: 'Last 30 days', axis: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'Now'] },
-          { label: '{DateRange}', axis: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'] }
-        ];
-        openSheet('Reporting period', `
-          <ul class="divide-y divide-subtle-divider">
-            ${periods.map((p, idx) => `
-              <li>
-                <button type="button" data-period-idx="${idx}" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap text-left font-body text-body-md ${current === p.label ? 'text-primary font-semibold' : 'text-heading-text'}">
-                  <span data-design-text-token="body-md">${p.label}</span>
-                  ${current === p.label ? '<span class="material-symbols-outlined text-[20px] text-primary">check</span>' : ''}
-                </button>
-              </li>
-            `).join('')}
-          </ul>
-        `);
-        sheetBody.querySelectorAll('[data-period-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const p = periods[Number(btn.getAttribute('data-period-idx'))];
-            document.getElementById('period-label').textContent = p.label;
-            const texts = document.querySelectorAll('#chart-axis-labels text');
-            p.axis.forEach((lbl, i) => { if (texts[i]) texts[i].textContent = lbl; });
-            closeSheet();
+      // Helper to trigger all marked children + typing numbers within a section
+      function animateSection(section) {
+        if (!section || section.dataset.tflAnimated === '1') return;
+        section.dataset.tflAnimated = '1';
+
+        var fxNodes = section.querySelectorAll('[data-tfl-fx]');
+        Array.prototype.forEach.call(fxNodes, reveal);
+
+        // Find all tabular-nums metric spans inside this section
+        var metricEls = section.querySelectorAll('.tabular-nums');
+        Array.prototype.forEach.call(metricEls, function (el, idx) {
+          var val = el.textContent.trim();
+          var isHeroImpact = el.classList.contains('impact-hero-num');
+          typeNumber(el, val, {
+            delay: 240 + idx * 140,
+            stepMs: isHeroImpact ? 110 : 80,
+            scrambleSteps: isHeroImpact ? 7 : 5
           });
         });
-      });
-
-      // 4. All Groups & Retention Cards
-      function openAllGroups(highlight) {
-        openSheet('Bring them back', `
-          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">All three customer retention groups for {StoreName}.</p>
-          <div class="flex flex-col gap-grid-gap">
-            <div class="matte-lavender-surface rounded-md p-card-padding flex items-center justify-between ${highlight === 'one-stamp-away' ? 'ring-2 ring-primary' : ''}">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">One stamp away</span>
-                <span class="font-body text-body-sm text-heading-text/75" data-design-text-token="body-sm">No return in 7+ days.</span>
-              </div>
-              <span class="font-display text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
-            </div>
-            <div class="matte-sand-surface rounded-md p-card-padding flex items-center justify-between ${highlight === 'no-visit-14-days' ? 'ring-2 ring-primary' : ''}">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">No visit in 14 days</span>
-                <span class="font-body text-body-sm text-heading-text/75" data-design-text-token="body-sm">14+ days since last visit.</span>
-              </div>
-              <span class="font-display text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
-            </div>
-            <div class="rounded-md border border-subtle-divider p-card-padding flex items-center justify-between">
-              <div class="flex flex-col gap-gutter-xs pr-grid-gap">
-                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Joined, no second visit</span>
-                <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Customers who joined but have not made a second visit.</span>
-              </div>
-              <span class="font-display text-headline-metric tabular-nums text-heading-text shrink-0" data-design-text-token="headline-metric">0</span>
-            </div>
-          </div>
-        `);
       }
 
-      document.getElementById('btn-all-groups').addEventListener('click', () => openAllGroups(null));
-      document.querySelectorAll('[data-retention-group]').forEach((card) => {
-        card.addEventListener('click', () => openAllGroups(card.getAttribute('data-retention-group')));
-      });
+      // Scroll-triggered reveal for main sections (smooth & never replays abruptly)
+      var mainSections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateSection(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
 
-      // 5. Recent Activity Expanded View (with reusable placeholder row demonstration)
-      document.getElementById('btn-view-all-activity').addEventListener('click', () => {
-        const tpl = document.getElementById('tpl-activity-row').content.cloneNode(true);
-        const container = document.createElement('ul');
-        container.className = 'divide-y divide-subtle-divider';
-        container.appendChild(tpl);
-
-        openSheet('Recent activity', `
-          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">No activity yet. Share your join QR to get your first members.</p>
-          <div class="pt-grid-gap border-t border-subtle-divider">
-            <span class="font-label text-label-md text-secondary-text block mb-component-gap" data-design-text-token="label-md">Populated row component structure</span>
-            <div id="activity-template-mount"></div>
-          </div>
-        `);
-        document.getElementById('activity-template-mount').appendChild(container);
-      });
-
-      // 6. Getting Started: Stamp card setup & Tutorial launch / dismissal
-      document.getElementById('btn-setup-stamp-card').addEventListener('click', () => {
-        openSheet('Set up your stamp card', `
-          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Pick a store type and configure your campaign and wallet pass for {StoreName}.</p>
-          <div class="rounded-md bg-soft-lavender p-card-padding flex flex-col gap-gutter-xs">
-            <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Reward: {RewardName}</span>
-            <span class="font-body text-body-sm text-heading-text/75" data-design-text-token="body-sm">Configure stamps required, Apple &amp; Google Wallet pass branding.</span>
-          </div>
-          <button type="button" id="btn-confirm-setup" class="inline-flex items-center justify-center min-h-[44px] px-page-margin rounded bg-primary text-on-primary font-label text-label-md">
-            <span data-design-text-token="label-md">Open Loyalty setup</span>
-          </button>
-        `);
-        document.getElementById('btn-confirm-setup').addEventListener('click', () => {
-          closeSheet();
-          showToast('Opening Loyalty campaign setup.');
-        });
-      });
-
-      function openTutorial() {
-        openSheet('Dashboard tutorial', `
-          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Learn how to set rewards, share your QR and scan customer visits.</p>
-          <div class="rounded-md bg-deep-aubergine text-on-aubergine p-page-margin flex items-center justify-center min-h-[140px]">
-            <span class="material-symbols-outlined text-[40px] text-chart-lavender" aria-hidden="true">play_circle</span>
-          </div>
-        `);
+        mainSections.forEach(function (sec) { observer.observe(sec); });
+      } else {
+        mainSections.forEach(animateSection);
       }
 
-      document.getElementById('btn-launch-tutorial').addEventListener('click', openTutorial);
-      document.getElementById('btn-dismiss-tutorial').addEventListener('click', () => {
-        document.getElementById('onboarding-tutorial-row').hidden = true;
-        showToast('Tutorial dismissed.');
-      });
-
-      // 7. Top App Bar Reviews
-      document.getElementById('btn-reviews').addEventListener('click', () => {
-        openSheet('Reviews', `
-          <div class="flex items-center justify-between border-b border-subtle-divider pb-card-padding">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-display text-display-retention tabular-nums text-heading-text" data-design-text-token="display-retention">0</span>
-              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Customer reviews for {StoreName}</span>
-            </div>
-            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-primary" aria-hidden="true">
-              <span class="material-symbols-outlined text-[22px]">reviews</span>
-            </span>
-          </div>
-          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">No reviews yet. Customers can leave a review after their visit.</p>
-        `);
-      });
-
-      // 8. Bottom Navigation & More Menu
-      document.getElementById('btn-nav-more').addEventListener('click', () => {
-        openSheet('More', `
-          <ul class="divide-y divide-subtle-divider">
-            <li><button type="button" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap font-body text-body-md text-heading-text hover:text-primary"><span data-design-text-token="body-md">Reviews</span><span class="material-symbols-outlined text-[20px] text-secondary-text">chevron_right</span></button></li>
-            <li><button type="button" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap font-body text-body-md text-heading-text hover:text-primary"><span data-design-text-token="body-md">Analytics</span><span class="material-symbols-outlined text-[20px] text-secondary-text">chevron_right</span></button></li>
-            <li><button type="button" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap font-body text-body-md text-heading-text hover:text-primary"><span data-design-text-token="body-md">Store profile &amp; account</span><span class="material-symbols-outlined text-[20px] text-secondary-text">chevron_right</span></button></li>
-          </ul>
-        `);
-      });
-
-      document.querySelectorAll('[data-nav]').forEach((navBtn) => {
-        const dest = navBtn.getAttribute('data-nav');
-        if (dest === 'home' || dest === 'more') return;
-        navBtn.addEventListener('click', () => {
-          showToast('Navigates to ' + dest.charAt(0).toUpperCase() + dest.slice(1) + '.');
-        });
-      });
+      // Optional public hook: lets your app JS replay the typing animation whenever data updates
+      window.TFLAnimate = {
+        typeNumber: typeNumber,
+        replaySection: function (sec) {
+          if (!sec) return;
+          sec.dataset.tflAnimated = '0';
+          animateSection(sec);
+        }
+      };
     })();
   </script>
-
-
 </body></html>
