@@ -148,7 +148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
 
-  <!-- ADDITIVE ONLY: Pure Smooth Fade Animations for Every Element (< 2 seconds total) -->
+  <!-- ADDITIVE ONLY: Pure Smooth Fade Animations for Every Element (< 2 seconds total; Nav bar excluded) -->
   <style id="tfl-animations">
     :root {
       --tfl-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -536,12 +536,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
       </section>
-      <!-- Note: Source HTML ended mid-way through section 8 (`</div`). Append the rest of your original section 8 / bottom nav right here if you have it. -->
+      <!-- Note: Source HTML ended mid-way through section 8 (`</div`). Append the rest of your original section 8 right here if you have it. -->
 
     </main>
+
+    <!-- 9. FLOATING BOTTOM NAVIGATION BAR (Static — zero animation) -->
+    <nav id="bottom-nav" aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[358px] bg-surface-white/95 backdrop-blur-md border border-subtle-divider rounded-full floating-nav-shadow px-2 py-1.5">
+      <div class="grid grid-cols-5 items-center gap-gutter-xs">
+        <button type="button" data-nav="home" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full bg-soft-lavender text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-nav" data-design-text-token="label-nav">Home</span>
+        </button>
+
+        <button type="button" data-nav="members" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-secondary-text hover:text-heading-text hover:bg-warm-sand/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-nav" data-design-text-token="label-nav">Members</span>
+        </button>
+
+        <button type="button" data-nav="scan" aria-label="Scan QR" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full bg-primary text-on-primary shadow-sm hover:bg-deep-accent-violet active:scale-95 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-label text-label-nav text-[10px] leading-[10px]" data-design-text-token="label-nav">Scan</span>
+        </button>
+
+        <button type="button" data-nav="campaigns" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-secondary-text hover:text-heading-text hover:bg-warm-sand/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+          <span class="font-label text-label-nav" data-design-text-token="label-nav">Offers</span>
+        </button>
+
+        <button type="button" data-nav="settings" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-secondary-text hover:text-heading-text hover:bg-warm-sand/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-nav" data-design-text-token="label-nav">More</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
-  <!-- ADDITIVE ONLY: Pure Smooth Fade Animation Flow (~1.85s total, zero changes to existing logic/styles/positions) -->
+  <!-- ADDITIVE ONLY: Pure Smooth Fade Animation Flow (~1.84s total; Nav bar excluded) -->
   <script id="tfl-animations-script">
     (function () {
       'use strict';
@@ -571,11 +601,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }, delayMs || 0);
       }
 
-      // ── Tag every component & element for smooth fading ──
+      // ── Tag every component & element for smooth fading (excluding #bottom-nav) ──
 
       // 1. HERO HEADER
       var heroContainer = document.querySelector('header.hero-surface > .relative.z-10');
-      var heroIdentity = heroContainer && heroContainer.children[0];
       var heroStoreBtn = document.getElementById('btn-store-switcher');
       var heroReviewsBtn = document.getElementById('btn-reviews');
       var heroNotifBtn = document.getElementById('btn-notifications');
@@ -664,12 +693,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       async function runFadeFlow() {
         // 1. Hero Header (0 → 380ms)
         fadeIn(heroStoreBtn, 0);
-        fadeIn(heroReviewsBtn, 40);
-        fadeIn(heroNotifBtn, 70);
-        fadeIn(heroOverview && heroOverview.children[0], 90);
-        fadeIn(heroNum, 130);
-        fadeIn(heroBadge, 170);
-        setTimeout(function () { if (heroChartSvg) heroChartSvg.classList.add('tfl-in'); }, 190);
+        fadeIn(heroReviewsBtn, 35);
+        fadeIn(heroNotifBtn, 65);
+        fadeIn(heroOverview && heroOverview.children[0], 85);
+        fadeIn(heroNum, 120);
+        fadeIn(heroBadge, 160);
+        setTimeout(function () { if (heroChartSvg) heroChartSvg.classList.add('tfl-in'); }, 180);
         await wait(380);
 
         // 2. Quick Statistics (380 → 590ms)
