@@ -148,171 +148,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
 
-  <!-- ADDITIVE ONLY: Crisp 2-Second Total Sequential Animation Flow -->
+  <!-- ADDITIVE ONLY: Pure Smooth Fade Animations for Every Element (< 2 seconds total) -->
   <style id="tfl-animations">
     :root {
-      --tfl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --tfl-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+      --tfl-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Hidden base state applied only via JS so no-JS stays visible */
-    .tfl-anim-ready [data-tfl-fx] {
+    .tfl-anim-ready [data-tfl-fade] {
       opacity: 0;
       will-change: opacity, transform;
     }
 
-    /* 1. Fade-Down (Header Identity Bar) */
-    .tfl-anim-ready [data-tfl-fx="fade-down"] {
-      transform: translate3d(0, -8px, 0);
-      transition: opacity 200ms var(--tfl-ease-out), transform 200ms var(--tfl-ease-out);
+    /* Clean pure smooth fade */
+    .tfl-anim-ready [data-tfl-fade="soft"] {
+      transition: opacity 320ms var(--tfl-ease);
     }
 
-    /* 2. Fade-Up (Overview, Stats, Onboarding Rows) */
-    .tfl-anim-ready [data-tfl-fx="fade-up"] {
-      transform: translate3d(0, 10px, 0);
-      transition: opacity 180ms var(--tfl-ease-out), transform 180ms var(--tfl-ease-out);
+    /* Smooth fade with whisper-subtle vertical settle */
+    .tfl-anim-ready [data-tfl-fade="up"] {
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 320ms var(--tfl-ease), transform 320ms var(--tfl-ease);
     }
 
-    /* 3. Pure Smooth Fade (Section Headings & Subtitles) */
-    .tfl-anim-ready [data-tfl-fx="fade-only"] {
-      transition: opacity 160ms var(--tfl-ease-soft);
+    /* Smooth fade for elevated/matte cards */
+    .tfl-anim-ready [data-tfl-fade="card"] {
+      transform: translate3d(0, 8px, 0) scale(0.99);
+      transition: opacity 360ms var(--tfl-ease), transform 360ms var(--tfl-ease);
     }
 
-    /* 4. Gentle Glide From Left (Retention Card 1) */
-    .tfl-anim-ready [data-tfl-fx="card-left"] {
-      transform: translate3d(-12px, 10px, 0) scale(0.98);
-      transition: opacity 190ms var(--tfl-ease-out), transform 190ms var(--tfl-ease-out);
-    }
-
-    /* 5. Gentle Glide From Right (Retention Card 2) */
-    .tfl-anim-ready [data-tfl-fx="card-right"] {
-      transform: translate3d(12px, 10px, 0) scale(0.98);
-      transition: opacity 190ms var(--tfl-ease-out), transform 190ms var(--tfl-ease-out);
-    }
-
-    /* 6. Editorial Horizontal Wipe Fade (Recent Activity Empty State) */
-    .tfl-anim-ready [data-tfl-fx="wipe-fade"] {
-      transform: translate3d(-6px, 0, 0);
-      clip-path: inset(0 22% 0 0);
-      transition: opacity 160ms var(--tfl-ease-out), transform 160ms var(--tfl-ease-out), clip-path 160ms var(--tfl-ease-out);
-    }
-
-    /* 7. Elevated Satin Card Reveal (Monthly Impact Card) */
-    .tfl-anim-ready [data-tfl-fx="satin-scale"] {
-      transform: translate3d(0, 12px, 0) scale(0.97);
-      transition: opacity 200ms var(--tfl-ease-out), transform 200ms var(--tfl-ease-out);
-    }
-
-    /* 8. Diagonal Grid Cell Fade (Loyalty Overview / QR cells) */
-    .tfl-anim-ready [data-tfl-fx="cell-pop"] {
-      transform: translate3d(0, 8px, 0) scale(0.985);
-      transition: opacity 150ms var(--tfl-ease-out), transform 150ms var(--tfl-ease-out);
-    }
-
-    /* 9. Subtle Icon Pop */
-    .tfl-anim-ready [data-tfl-fx="icon-pop"] {
-      transform: scale(0.84);
-      transition: opacity 140ms var(--tfl-ease-out), transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Smooth fade for numbers & metrics */
+    .tfl-anim-ready [data-tfl-fade="metric"] {
+      transform: translate3d(0, 4px, 0);
+      transition: opacity 340ms var(--tfl-ease), transform 340ms var(--tfl-ease);
     }
 
     /* Revealed state */
-    .tfl-anim-ready [data-tfl-fx].tfl-in {
+    .tfl-anim-ready [data-tfl-fade].tfl-in {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
-      clip-path: inset(0 0 0 0);
     }
 
-    /* Hero surface gentle fade-in */
-    .tfl-anim-ready header.hero-surface {
-      animation: tflHeroReveal 220ms var(--tfl-ease-soft) both;
-    }
-    @keyframes tflHeroReveal {
-      from { opacity: 0.92; }
-      to   { opacity: 1; }
-    }
-
-    /* Chart SVG line draw & staggered markers */
-    .tfl-anim-ready .tfl-chart-line {
-      stroke-dasharray: 340;
-      stroke-dashoffset: 340;
-      transition: stroke-dashoffset 280ms var(--tfl-ease-out);
-    }
-    .tfl-anim-ready .tfl-chart-line.tfl-in {
-      stroke-dashoffset: 0;
-    }
-
-    .tfl-anim-ready .tfl-chart-hatch {
+    /* SVG chart & engraved contours smooth fade-in */
+    .tfl-anim-ready .tfl-svg-fade {
       opacity: 0;
-      transition: opacity 180ms var(--tfl-ease-soft);
+      transition: opacity 360ms var(--tfl-ease);
     }
-    .tfl-anim-ready .tfl-chart-hatch.tfl-in {
+    .tfl-anim-ready .tfl-svg-fade.tfl-in {
       opacity: 1;
     }
 
-    .tfl-anim-ready .tfl-chart-grid line {
-      opacity: 0;
-      transition: opacity 160ms var(--tfl-ease-soft);
-    }
-    .tfl-anim-ready .tfl-chart-grid.tfl-in line {
-      opacity: 1;
-    }
-
-    .tfl-anim-ready .tfl-chart-dot {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      transform: scale(0.2);
-      transition: opacity 120ms var(--tfl-ease-out), transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .tfl-anim-ready .tfl-chart-dot.tfl-in {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* Impact card engraved contours smooth stroke draw */
-    .tfl-anim-ready .tfl-contour-path {
-      stroke-dasharray: 280;
-      stroke-dashoffset: 280;
-      transition: stroke-dashoffset 200ms var(--tfl-ease-soft);
-    }
-    .tfl-anim-ready .tfl-contour-path.tfl-in {
-      stroke-dashoffset: 0;
-    }
-
-    /* Typing animation caret — zero layout shift via pseudo-element */
-    .tfl-typing {
-      position: relative;
-      display: inline-block;
-    }
-    .tfl-typing::after {
-      content: '';
-      position: absolute;
-      right: -4px;
-      top: 12%;
-      height: 76%;
-      width: 2px;
-      border-radius: 1px;
-      background-color: currentColor;
-      opacity: 0.9;
-      animation: tflCaretBlink 240ms steps(1, end) infinite;
-    }
-    @keyframes tflCaretBlink {
-      0%, 49% { opacity: 0.9; }
-      50%, 100% { opacity: 0; }
-    }
-
-    /* Crisp settle once typing finishes */
-    .tfl-num-settle {
-      animation: tflNumSettle 160ms var(--tfl-ease-out);
-    }
-    @keyframes tflNumSettle {
-      0%   { opacity: 0.78; transform: scale(0.96); }
-      60%  { opacity: 1;    transform: scale(1.03); }
-      100% { opacity: 1;    transform: scale(1); }
-    }
-
-    /* Clear will-change once interactive elements settle so native hover/active stays instant */
-    .tfl-anim-ready [data-tfl-fx].tfl-done {
+    /* Clear will-change once settled so native hover/active stays crisp */
+    .tfl-anim-ready [data-tfl-fade].tfl-done {
       will-change: auto;
       transition-delay: 0ms !important;
       transition-duration: 120ms;
@@ -320,24 +207,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     /* Respect reduced motion preferences */
     @media (prefers-reduced-motion: reduce) {
-      .tfl-anim-ready [data-tfl-fx],
-      .tfl-anim-ready .tfl-chart-line,
-      .tfl-anim-ready .tfl-chart-hatch,
-      .tfl-anim-ready .tfl-chart-grid line,
-      .tfl-anim-ready .tfl-chart-dot,
-      .tfl-anim-ready .tfl-contour-path {
+      .tfl-anim-ready [data-tfl-fade],
+      .tfl-anim-ready .tfl-svg-fade {
         opacity: 1 !important;
         transform: none !important;
-        clip-path: none !important;
-        stroke-dashoffset: 0 !important;
         transition: none !important;
-        animation: none !important;
-      }
-      .tfl-typing::after {
-        display: none !important;
-      }
-      .tfl-num-settle {
-        animation: none !important;
       }
     }
   </style>
@@ -667,7 +541,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
   </div>
 
-  <!-- ADDITIVE ONLY: Full-Page Linear Animation Budgeted Under 2 Seconds (~1.84s total) -->
+  <!-- ADDITIVE ONLY: Pure Smooth Fade Animation Flow (~1.85s total, zero changes to existing logic/styles/positions) -->
   <script id="tfl-animations-script">
     (function () {
       'use strict';
@@ -681,226 +555,184 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return new Promise(function (resolve) { setTimeout(resolve, ms); });
       }
 
-      function tag(el, fx) {
+      function mark(el, type) {
         if (!el) return null;
-        el.setAttribute('data-tfl-fx', fx);
+        el.setAttribute('data-tfl-fade', type || 'soft');
         return el;
       }
 
-      function revealNow(el, delayMs, durationMs) {
+      function fadeIn(el, delayMs) {
         if (!el) return;
         setTimeout(function () {
           el.classList.add('tfl-in');
-          setTimeout(function () { el.classList.add('tfl-done'); }, (durationMs || 200) + 40);
+          setTimeout(function () {
+            el.classList.add('tfl-done');
+          }, 380);
         }, delayMs || 0);
       }
 
-      /**
-       * Fast, crisp typing animation for numbers (finishes in ~140-180ms per number).
-       */
-      function typeNumber(el, targetValue, durationMs) {
-        if (!el) return;
-        var finalText = String(targetValue !== undefined ? targetValue : (el.dataset.tflTarget || el.textContent.trim()));
-        el.dataset.tflTarget = finalText;
-        if (!finalText) return;
-
-        durationMs = durationMs || 150;
-        var match = finalText.match(/^([+-]?[\d,]*\.?\d+)(.*)$/);
-        var numStr = match ? match[1] : finalText;
-        var suffix = match ? match[2] : '';
-
-        var frameMs = 30;
-        var totalFrames = Math.max(3, Math.round((durationMs - 40) / frameMs));
-        var frame = 0;
-
-        el.classList.add('tfl-typing');
-        el.textContent = '';
-
-        var timer = setInterval(function () {
-          frame++;
-          if (frame < totalFrames) {
-            var out = '';
-            for (var i = 0; i < numStr.length; i++) {
-              var ch = numStr.charAt(i);
-              out += /\d/.test(ch) ? Math.floor(Math.random() * 10) : ch;
-            }
-            el.textContent = out;
-          } else {
-            clearInterval(timer);
-            el.textContent = finalText;
-            setTimeout(function () {
-              el.classList.remove('tfl-typing');
-              el.classList.add('tfl-num-settle');
-              setTimeout(function () { el.classList.remove('tfl-num-settle'); }, 180);
-            }, 40);
-          }
-        }, frameMs);
-      }
-
-      // ── Prepare all sections ──
+      // ── Tag every component & element for smooth fading ──
 
       // 1. HERO HEADER
       var heroContainer = document.querySelector('header.hero-surface > .relative.z-10');
       var heroIdentity = heroContainer && heroContainer.children[0];
+      var heroStoreBtn = document.getElementById('btn-store-switcher');
+      var heroReviewsBtn = document.getElementById('btn-reviews');
+      var heroNotifBtn = document.getElementById('btn-notifications');
       var heroOverview = heroContainer && heroContainer.children[1];
-      var heroChartWrap = heroContainer && heroContainer.children[2];
       var heroNum = document.getElementById('hero-visits-value');
       var heroBadge = document.getElementById('hero-comparison-badge');
+      var heroChartSvg = heroContainer && heroContainer.children[2] && heroContainer.children[2].querySelector('svg');
 
-      tag(heroIdentity, 'fade-down');
-      tag(heroOverview, 'fade-up');
-      tag(heroBadge, 'fade-only');
-
-      var chartSvg = heroChartWrap && heroChartWrap.querySelector('svg');
-      var chartGrid = chartSvg && chartSvg.querySelector('g[stroke-dasharray]');
-      var chartHatch = chartSvg && chartSvg.querySelector('rect[fill^="url"]');
-      var chartLine = chartSvg && chartSvg.querySelector('path[fill="none"]');
-      var chartDots = chartSvg ? Array.prototype.slice.call(chartSvg.querySelectorAll('circle')) : [];
-      var chartLabels = document.getElementById('chart-axis-labels');
-
-      if (chartGrid) chartGrid.classList.add('tfl-chart-grid');
-      if (chartHatch) chartHatch.classList.add('tfl-chart-hatch');
-      if (chartLine) chartLine.classList.add('tfl-chart-line');
-      chartDots.forEach(function (dot) { dot.classList.add('tfl-chart-dot'); });
-      tag(chartLabels, 'fade-only');
+      mark(heroStoreBtn, 'soft');
+      mark(heroReviewsBtn, 'soft');
+      mark(heroNotifBtn, 'soft');
+      mark(heroOverview && heroOverview.children[0], 'soft');
+      mark(heroNum, 'metric');
+      mark(heroBadge, 'soft');
+      if (heroChartSvg) heroChartSvg.classList.add('tfl-svg-fade');
 
       // 2. QUICK STATISTICS
       var quickStatsSec = document.querySelector('section[aria-label="Quick statistics"]');
       var quickCols = quickStatsSec ? Array.prototype.slice.call(quickStatsSec.children) : [];
       quickCols.forEach(function (col) {
-        tag(col, 'fade-up');
-        tag(col.querySelector('.material-symbols-outlined'), 'icon-pop');
+        mark(col.children[0], 'soft');
+        mark(col.children[1], 'metric');
+        mark(col.children[2], 'soft');
       });
 
       // 3. BRING THEM BACK
       var bringBackSec = document.querySelector('section[aria-labelledby="heading-bring-back"]');
       var bringHeading = bringBackSec && bringBackSec.children[0];
       var retentionCards = bringBackSec ? Array.prototype.slice.call(bringBackSec.querySelectorAll('[data-retention-group]')) : [];
-      tag(bringHeading, 'fade-only');
-      if (retentionCards[0]) tag(retentionCards[0], 'card-left');
-      if (retentionCards[1]) tag(retentionCards[1], 'card-right');
+      mark(bringHeading, 'soft');
+      retentionCards.forEach(function (card) {
+        mark(card, 'card');
+        var num = card.querySelector('.tabular-nums');
+        if (num) mark(num, 'metric');
+      });
 
       // 4. RECENT ACTIVITY
       var activitySec = document.querySelector('section[aria-labelledby="heading-recent-activity"]');
       var activityHeading = activitySec && activitySec.children[0];
       var activityBody = activitySec && activitySec.children[1];
-      tag(activityHeading, 'fade-only');
-      tag(activityBody, 'wipe-fade');
+      mark(activityHeading, 'soft');
+      mark(activityBody, 'up');
 
       // 5. GETTING STARTED
       var startedSec = document.getElementById('section-getting-started');
       var startedHeading = startedSec && startedSec.children[0];
       var startedRow1 = document.getElementById('btn-setup-stamp-card');
       var startedRow2 = document.getElementById('onboarding-tutorial-row');
-      tag(startedHeading, 'fade-only');
-      tag(startedRow1, 'fade-up');
-      tag(startedRow2, 'fade-up');
+      mark(startedHeading, 'soft');
+      mark(startedRow1, 'up');
+      mark(startedRow2, 'up');
 
       // 6. LOYALTY OVERVIEW
       var overviewSec = document.querySelector('section[aria-labelledby="heading-loyalty-overview"]');
       var overviewHeading = overviewSec && overviewSec.children[0];
       var overviewCells = overviewSec ? Array.prototype.slice.call(overviewSec.querySelectorAll('.grid > div')) : [];
-      tag(overviewHeading, 'fade-only');
-      overviewCells.forEach(function (cell) { tag(cell, 'cell-pop'); });
+      mark(overviewHeading, 'soft');
+      overviewCells.forEach(function (cell) {
+        mark(cell, 'up');
+        var num = cell.querySelector('.tabular-nums');
+        if (num) mark(num, 'metric');
+      });
 
       // 7. MONTHLY LOYALTY IMPACT
       var impactSec = document.querySelector('section[aria-label="Monthly loyalty impact"]');
       var impactCard = impactSec && impactSec.querySelector('article');
-      var impactContours = impactCard ? Array.prototype.slice.call(impactCard.querySelectorAll('g[mask] path')) : [];
       var impactNum = impactCard && impactCard.querySelector('.impact-hero-num');
-      tag(impactCard, 'satin-scale');
-      impactContours.forEach(function (p) { p.classList.add('tfl-contour-path'); });
+      var impactSvg = impactCard && impactCard.querySelector('svg[viewBox]');
+      mark(impactCard, 'card');
+      mark(impactNum, 'metric');
+      if (impactSvg) impactSvg.classList.add('tfl-svg-fade');
 
       // 8. QR PERFORMANCE
       var qrSec = document.querySelector('section[aria-labelledby="heading-qr-performance"]');
       var qrHeading = qrSec && qrSec.children[0];
       var qrCells = qrSec ? Array.prototype.slice.call(qrSec.querySelectorAll('.grid > div')) : [];
-      tag(qrHeading, 'fade-only');
-      qrCells.forEach(function (cell) { tag(cell, 'cell-pop'); });
+      mark(qrHeading, 'soft');
+      qrCells.forEach(function (cell) {
+        mark(cell, 'up');
+        var num = cell.querySelector('.tabular-nums');
+        if (num) mark(num, 'metric');
+      });
 
-      // ── Strict Linear Section Flow (Exact total budget: ~1,840ms < 2,000ms) ──
+      // ── Linear Smooth Fade Flow (~1,840ms total, under 2 seconds) ──
 
-      async function runLinearFlow() {
-        // 1. Hero Header (0 → 420ms)
-        revealNow(heroIdentity, 0, 200);
-        revealNow(heroOverview, 70, 180);
-        if (heroNum) setTimeout(function () { typeNumber(heroNum, heroNum.textContent.trim(), 180); }, 100);
-        revealNow(heroBadge, 140, 160);
-        setTimeout(function () { if (chartGrid) chartGrid.classList.add('tfl-in'); }, 110);
-        setTimeout(function () { if (chartLine) chartLine.classList.add('tfl-in'); }, 130);
-        setTimeout(function () { if (chartHatch) chartHatch.classList.add('tfl-in'); }, 220);
-        chartDots.forEach(function (dot, i) {
-          setTimeout(function () { dot.classList.add('tfl-in'); }, 170 + i * 24);
-        });
-        revealNow(chartLabels, 220, 160);
-        await wait(420);
+      async function runFadeFlow() {
+        // 1. Hero Header (0 → 380ms)
+        fadeIn(heroStoreBtn, 0);
+        fadeIn(heroReviewsBtn, 40);
+        fadeIn(heroNotifBtn, 70);
+        fadeIn(heroOverview && heroOverview.children[0], 90);
+        fadeIn(heroNum, 130);
+        fadeIn(heroBadge, 170);
+        setTimeout(function () { if (heroChartSvg) heroChartSvg.classList.add('tfl-in'); }, 190);
+        await wait(380);
 
-        // 2. Quick Statistics (420 → 640ms)
+        // 2. Quick Statistics (380 → 590ms)
         quickCols.forEach(function (col, i) {
-          revealNow(col, i * 35, 160);
-          revealNow(col.querySelector('.material-symbols-outlined'), i * 35 + 20, 140);
-          var num = col.querySelector('.tabular-nums');
-          if (num) setTimeout(function () { typeNumber(num, num.textContent.trim(), 140); }, i * 35 + 30);
+          var base = i * 40;
+          fadeIn(col.children[0], base);
+          fadeIn(col.children[1], base + 35);
+          fadeIn(col.children[2], base + 65);
         });
-        await wait(220);
+        await wait(210);
 
-        // 3. Bring Them Back (640 → 860ms)
-        revealNow(bringHeading, 0, 150);
+        // 3. Bring Them Back (590 → 820ms)
+        fadeIn(bringHeading, 0);
         retentionCards.forEach(function (card, i) {
-          revealNow(card, 30 + i * 40, 180);
+          fadeIn(card, 35 + i * 50);
           var num = card.querySelector('.tabular-nums');
-          if (num) setTimeout(function () { typeNumber(num, num.textContent.trim(), 150); }, 50 + i * 40);
+          if (num) fadeIn(num, 85 + i * 50);
         });
-        await wait(220);
+        await wait(230);
 
-        // 4. Recent Activity (860 → 1020ms)
-        revealNow(activityHeading, 0, 150);
-        revealNow(activityBody, 30, 160);
-        await wait(160);
+        // 4. Recent Activity (820 → 990ms)
+        fadeIn(activityHeading, 0);
+        fadeIn(activityBody, 45);
+        await wait(170);
 
-        // 5. Getting Started (1020 → 1200ms)
-        revealNow(startedHeading, 0, 140);
-        revealNow(startedRow1, 25, 150);
-        revealNow(startedRow2, 60, 150);
-        await wait(180);
+        // 5. Getting Started (990 → 1200ms)
+        fadeIn(startedHeading, 0);
+        fadeIn(startedRow1, 40);
+        fadeIn(startedRow2, 85);
+        await wait(210);
 
-        // 6. Loyalty Overview (1200 → 1420ms)
-        revealNow(overviewHeading, 0, 140);
+        // 6. Loyalty Overview (1200 → 1430ms)
+        fadeIn(overviewHeading, 0);
         overviewCells.forEach(function (cell, i) {
-          revealNow(cell, 25 + i * 28, 140);
+          fadeIn(cell, 30 + i * 35);
           var num = cell.querySelector('.tabular-nums');
-          if (num) setTimeout(function () { typeNumber(num, num.textContent.trim(), 140); }, 45 + i * 28);
+          if (num) fadeIn(num, 65 + i * 35);
         });
-        await wait(220);
+        await wait(230);
 
-        // 7. Monthly Loyalty Impact (1420 → 1660ms)
-        revealNow(impactCard, 0, 200);
-        impactContours.forEach(function (p, i) {
-          setTimeout(function () { p.classList.add('tfl-in'); }, 40 + i * 18);
-        });
-        if (impactNum) setTimeout(function () { typeNumber(impactNum, impactNum.textContent.trim(), 170); }, 60);
-        await wait(240);
+        // 7. Monthly Loyalty Impact (1430 → 1660ms)
+        fadeIn(impactCard, 0);
+        setTimeout(function () { if (impactSvg) impactSvg.classList.add('tfl-in'); }, 60);
+        fadeIn(impactNum, 90);
+        await wait(230);
 
         // 8. QR Performance (1660 → 1840ms)
-        revealNow(qrHeading, 0, 140);
+        fadeIn(qrHeading, 0);
         qrCells.forEach(function (cell, i) {
-          revealNow(cell, 25 + i * 30, 140);
+          fadeIn(cell, 35 + i * 40);
           var num = cell.querySelector('.tabular-nums');
-          if (num) setTimeout(function () { typeNumber(num, num.textContent.trim(), 140); }, 40 + i * 30);
+          if (num) fadeIn(num, 70 + i * 40);
         });
-        await wait(180);
       }
 
-      // Kick off immediately on first paint
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          runLinearFlow();
+          runFadeFlow();
         });
       });
 
       window.TFLAnimate = {
-        typeNumber: typeNumber,
-        replayAll: runLinearFlow
+        replayAll: runFadeFlow
       };
     })();
   </script>
