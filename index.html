@@ -1,0 +1,839 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>TapforLoyalty — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-aubergine': '#251D30',
+        'dark-purple': '#30243C',
+        'primary': '#6728F5',
+        'on-primary': '#FFFFFF',
+        'deep-accent-violet': '#5428BC',
+        'warm-ivory': '#F8F6F0',
+        'soft-lavender': '#EAE3F5',
+        'warm-sand': '#EAE4D8',
+        'heading-text': '#1C1921',
+        'secondary-text': '#706D75',
+        'chart-lavender': '#E6D9FF',
+        'positive-mint': '#DAECDF',
+        'positive-text': '#245B42',
+        'subtle-divider': '#DDD9DF',
+        'surface': '#F8F6F0',
+        'on-surface': '#1C1921',
+        'on-surface-muted': '#706D75',
+        'surface-container': '#EAE3F5',
+        'on-surface-container': '#1C1921',
+        'surface-warm': '#EAE4D8',
+        'on-surface-warm': '#1C1921',
+        'surface-white': '#FEFCF6',
+        'on-aubergine': '#FFFFFF',
+        'on-aubergine-muted': '#CDBDFF',
+        'outline': '#DDD9DF',
+        'outline-aubergine': '#4C4358',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'component-gap': '8px',
+        'grid-gap': '12px',
+        'card-padding': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'section': '26px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['58px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-retention': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-metric': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-section': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-merchant': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-nav': ['12px', { lineHeight: '12px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle editorial surface textures & gradients (imperceptible grain, no heavy noise) */
+    .hero-surface {
+      background-color: #251D30;
+      background-image:
+        radial-gradient(120% 90% at 85% 0%, rgba(103, 40, 245, 0.16) 0%, rgba(48, 36, 60, 0.45) 48%, rgba(37, 29, 48, 0) 100%),
+        linear-gradient(180deg, #251D30 0%, #30243C 100%);
+    }
+    .ivory-paper-surface {
+      background-color: #F8F6F0;
+      background-image: radial-gradient(rgba(28, 25, 33, 0.018) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .matte-lavender-surface {
+      background-color: #EAE3F5;
+      background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.35) 0%, rgba(234, 227, 245, 0) 60%);
+    }
+    .matte-sand-surface {
+      background-color: #EAE4D8;
+      background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(234, 228, 216, 0) 60%);
+    }
+    .satin-impact-surface {
+      background-color: #251D30;
+      background-image:
+        radial-gradient(95% 110% at 92% 95%, rgba(103, 40, 245, 0.28) 0%, rgba(84, 40, 188, 0.14) 45%, rgba(37, 29, 48, 0) 78%),
+        linear-gradient(135deg, #251D30 0%, #2D213D 55%, #3B2755 100%);
+    }
+    .impact-hero-num {
+      font-size: 68px;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+    .floating-nav-shadow {
+      box-shadow: 0 8px 24px -4px rgba(37, 29, 48, 0.10), 0 2px 6px -1px rgba(37, 29, 48, 0.05);
+    }
+  </style>
+</head>
+<body class="ivory-paper-surface text-heading-text font-body antialiased selection:bg-soft-lavender selection:text-heading-text">
+
+  <!-- Mobile App Shell (390px reference width, continuous vertical scroll) -->
+  <div class="relative mx-auto w-full max-w-[390px] min-h-[884px] ivory-paper-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. DARK MERCHANT HEADER & LOYALTY VISITS HERO (~40% initial viewport) -->
+    <header class="hero-surface relative overflow-hidden text-on-aubergine px-page-margin pt-card-padding pb-page-margin">
+      <!-- Fine monochromatic grain overlay -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.045]" aria-hidden="true">
+        <filter id="hero-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#hero-grain)"></rect>
+      </svg>
+
+      <div class="relative z-10 flex flex-col gap-card-padding">
+        <!-- Merchant Identity Header -->
+        <div class="flex items-center justify-between gap-grid-gap">
+          <button type="button" id="btn-store-switcher" aria-haspopup="dialog" aria-expanded="false" class="flex items-center gap-grid-gap min-h-[44px] text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chart-lavender rounded">
+            <!-- Circular Merchant Logo {StoreLogo} (40px) -->
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-purple border border-outline-aubergine text-chart-lavender shrink-0 overflow-hidden px-0.5">
+              <span class="font-body text-[8px] leading-[10px] font-semibold text-center break-all" data-design-text-token="body-sm">{StoreLogo}</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="flex items-center gap-gutter-xs">
+                <span class="font-headline text-title-merchant text-on-aubergine" data-design-text-token="title-merchant">{StoreName}</span>
+                <span class="material-symbols-outlined text-[18px] text-on-aubergine-muted group-hover:text-on-aubergine transition-colors duration-state-change" aria-hidden="true">keyboard_arrow_down</span>
+              </span>
+              <span class="font-body text-body-sm text-on-aubergine-muted" data-design-text-token="body-sm">{City}, {State}</span>
+            </span>
+          </button>
+
+          <!-- Top App Bar Actions: Reviews & Notifications -->
+          <div class="flex items-center gap-component-gap shrink-0">
+            <button type="button" id="btn-reviews" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Reviews" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline-aubergine text-on-aubergine hover:bg-dark-purple transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chart-lavender">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">reviews</span>
+            </button>
+
+            <!-- Circular Outlined Notification Button -->
+            <button type="button" id="btn-notifications" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Notifications" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline-aubergine text-on-aubergine hover:bg-dark-purple transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chart-lavender">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <!-- Subtle unread indicator (hidden by default at zero state; toggled by JS when unread > 0) -->
+              <span id="notif-unread-dot" hidden class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-deep-aubergine" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loyalty Visits Overview Row -->
+        <div class="flex flex-col gap-component-gap pt-gutter-xs">
+          <div class="flex items-center justify-between gap-grid-gap">
+            <h1 class="font-headline text-body-md font-semibold text-on-aubergine-muted" data-design-text-token="body-md">Loyalty visits</h1>
+            <button type="button" id="btn-period-selector" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-grid-gap py-gutter-xs rounded-full border border-outline-aubergine bg-dark-purple/60 text-on-aubergine hover:bg-dark-purple transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chart-lavender">
+              <span id="period-label" class="font-label text-label-md" data-design-text-token="label-md">Last 7 days</span>
+              <span class="material-symbols-outlined text-[18px] text-on-aubergine-muted" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+
+          <!-- Large Analytical Value + Neutral Comparison -->
+          <div class="flex items-baseline gap-grid-gap">
+            <span id="hero-visits-value" class="font-display text-display-hero tabular-nums text-on-aubergine" data-design-text-token="display-hero">0</span>
+            <span id="hero-comparison-badge" class="font-body text-body-sm text-on-aubergine-muted tabular-nums" data-design-text-token="body-sm">0% vs. prior period</span>
+          </div>
+        </div>
+
+        <!-- Loyalty Visits Chart (~115px high, integrated directly into dark hero) -->
+        <div class="w-full pt-gutter-xs" aria-label="Loyalty visits trend chart">
+          <svg viewBox="0 0 350 112" class="w-full h-[112px] overflow-visible" role="img" aria-label="Flat zero-value loyalty visits chart">
+            <defs>
+              <pattern id="chart-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#E6D9FF" stroke-width="1" stroke-opacity="0.16"></line>
+              </pattern>
+            </defs>
+            <!-- Fine dashed vertical grid lines -->
+            <g stroke="#CDBDFF" stroke-opacity="0.18" stroke-dasharray="2 3" stroke-width="1">
+              <line x1="16" y1="8" x2="16" y2="86"></line>
+              <line x1="70" y1="8" x2="70" y2="86"></line>
+              <line x1="124" y1="8" x2="124" y2="86"></line>
+              <line x1="178" y1="8" x2="178" y2="86"></line>
+              <line x1="232" y1="8" x2="232" y2="86"></line>
+              <line x1="286" y1="8" x2="286" y2="86"></line>
+              <line x1="334" y1="8" x2="334" y2="86"></line>
+            </g>
+            <!-- Subtle baseline & hatched zero-level ribbon -->
+            <rect x="16" y="78" width="318" height="8" fill="url(#chart-hatch)"></rect>
+            <!-- Smooth lavender flat zero-value line -->
+            <path d="M 16 82 L 70 82 L 124 82 L 178 82 L 232 82 L 286 82 L 334 82" fill="none" stroke="#E6D9FF" stroke-width="2" stroke-linecap="round"></path>
+            <!-- Small circular data markers at zero -->
+            <g fill="#251D30" stroke="#E6D9FF" stroke-width="1.75">
+              <circle cx="16" cy="82" r="3"></circle>
+              <circle cx="70" cy="82" r="3"></circle>
+              <circle cx="124" cy="82" r="3"></circle>
+              <circle cx="178" cy="82" r="3"></circle>
+              <circle cx="232" cy="82" r="3"></circle>
+              <circle cx="286" cy="82" r="3"></circle>
+              <circle cx="334" cy="82" r="3"></circle>
+            </g>
+            <!-- Muted lavender-white axis labels -->
+            <g id="chart-axis-labels" fill="#CDBDFF" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">
+              <text x="16" y="104">Mon</text>
+              <text x="70" y="104">Tue</text>
+              <text x="124" y="104">Wed</text>
+              <text x="178" y="104">Thu</text>
+              <text x="232" y="104">Fri</text>
+              <text x="286" y="104">Sat</text>
+              <text x="334" y="104">Sun</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT ON WARM IVORY -->
+    <main class="flex flex-col gap-section px-page-margin pt-gutter-lg">
+
+      <!-- 2. THREE-COLUMN QUICK STATISTICS (Open layout with hairline vertical dividers, no cards) -->
+      <section aria-label="Quick statistics" class="grid grid-cols-3 divide-x divide-subtle-divider border-b border-subtle-divider pb-gutter-lg">
+        <div class="flex flex-col items-start pr-grid-gap gap-gutter-xs">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">person_add</span>
+          <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+          <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">New members</span>
+        </div>
+        <div class="flex flex-col items-start px-grid-gap gap-gutter-xs">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">approval</span>
+          <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+          <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Stamps</span>
+        </div>
+        <div class="flex flex-col items-start pl-grid-gap gap-gutter-xs">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">redeem</span>
+          <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+          <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Redeemed</span>
+        </div>
+      </section>
+
+      <!-- 3. BRING THEM BACK SECTION -->
+      <section aria-labelledby="heading-bring-back" class="flex flex-col gap-grid-gap">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-bring-back" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Bring them back</h2>
+          <button type="button" id="btn-all-groups" class="inline-flex items-center min-h-[44px] px-component-gap -mr-component-gap font-label text-label-md text-primary hover:text-deep-accent-violet transition-colors duration-state-change">
+            <span data-design-text-token="label-md">All groups →</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-grid-gap items-stretch">
+          <!-- Card 1: Soft Lavender Matte -->
+          <button type="button" data-retention-group="one-stamp-away" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="matte-lavender-surface text-left flex flex-col justify-between rounded-md p-card-padding h-full hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full mb-grid-gap">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">redeem</span>
+              <span class="material-symbols-outlined text-[18px] text-heading-text/75" aria-hidden="true">north_east</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display text-display-retention tabular-nums text-heading-text mb-gutter-xs" data-design-text-token="display-retention">0</span>
+              <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">One stamp away</span>
+              <span class="font-body text-body-sm text-heading-text/75 mt-gutter-xs" data-design-text-token="body-sm">No return in 7+ days.</span>
+            </div>
+          </button>
+
+          <!-- Card 2: Warm Sand Matte -->
+          <button type="button" data-retention-group="no-visit-14-days" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="matte-sand-surface text-left flex flex-col justify-between rounded-md p-card-padding h-full hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full mb-grid-gap">
+              <span class="material-symbols-outlined text-[20px] text-heading-text" aria-hidden="true">schedule</span>
+              <span class="material-symbols-outlined text-[18px] text-heading-text/75" aria-hidden="true">north_east</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display text-display-retention tabular-nums text-heading-text mb-gutter-xs" data-design-text-token="display-retention">0</span>
+              <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">No visit in 14 days</span>
+              <span class="font-body text-body-sm text-heading-text/75 mt-gutter-xs" data-design-text-token="body-sm">14+ days inactive.</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. RECENT ACTIVITY -->
+      <section aria-labelledby="heading-recent-activity" class="flex flex-col gap-grid-gap">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-recent-activity" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Recent activity</h2>
+          <button type="button" id="btn-view-all-activity" class="inline-flex items-center min-h-[44px] px-component-gap -mr-component-gap font-label text-label-md text-primary hover:text-deep-accent-violet transition-colors duration-state-change">
+            <span data-design-text-token="label-md">View all →</span>
+          </button>
+        </div>
+
+        <!-- Zero-data Empty State (open editorial treatment with subtle hairline dividers) -->
+        <div class="border-y border-subtle-divider py-card-padding">
+          <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+            No activity yet. Share your join QR to get your first members.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. GETTING STARTED SECTION (Conditional onboarding, dismissible) -->
+      <section id="section-getting-started" aria-labelledby="heading-getting-started" class="flex flex-col gap-grid-gap">
+        <h2 id="heading-getting-started" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Getting started</h2>
+
+        <div class="rounded-md bg-soft-lavender/70 divide-y divide-subtle-divider overflow-hidden">
+          <!-- Item 1: Set up your stamp card -->
+          <button type="button" id="btn-setup-stamp-card" class="w-full text-left flex items-center gap-grid-gap p-card-padding min-h-[44px] hover:bg-soft-lavender transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-ivory text-primary shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">redeem</span>
+            </span>
+            <span class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Set up your stamp card.</span>
+              <span class="font-body text-body-sm text-heading-text/75 text-pretty" data-design-text-token="body-sm">Pick a store type and configure your campaign and wallet pass.</span>
+            </span>
+            <span class="material-symbols-outlined text-[20px] text-heading-text/75 shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- Item 2: New to the dashboard? (with dismiss icon) -->
+          <div id="onboarding-tutorial-row" class="flex items-center gap-component-gap p-card-padding">
+            <button type="button" id="btn-launch-tutorial" class="flex-1 text-left flex items-center gap-grid-gap min-h-[44px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-ivory text-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+              </span>
+              <span class="flex-1 flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">New to the dashboard?</span>
+                <span class="font-body text-body-sm text-heading-text/75 text-pretty" data-design-text-token="body-sm">Learn how to set rewards, share your QR and scan customer visits.</span>
+              </span>
+            </button>
+            <button type="button" id="btn-dismiss-tutorial" aria-label="Dismiss tutorial" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-heading-text/75 hover:bg-warm-ivory transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LOYALTY OVERVIEW (Refined 2x2 analytical layout with internal hairline dividers) -->
+      <section aria-labelledby="heading-loyalty-overview" class="flex flex-col gap-grid-gap">
+        <h2 id="heading-loyalty-overview" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Loyalty overview</h2>
+
+        <div class="grid grid-cols-2 border-y border-subtle-divider">
+          <div class="flex flex-col gap-gutter-xs py-card-padding pr-card-padding border-r border-b border-subtle-divider">
+            <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+            <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Total members</span>
+            <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Wallet passes and sign-ups.</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs py-card-padding pl-card-padding border-b border-subtle-divider">
+            <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+            <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Returning customers</span>
+            <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Customers with 2 or more visits.</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs py-card-padding pr-card-padding border-r border-subtle-divider">
+            <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0%</span>
+            <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Repeat rate</span>
+            <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Customers who came back.</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs py-card-padding pl-card-padding">
+            <span class="font-headline text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+            <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Rewards ready</span>
+            <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Rewards waiting to be used.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MONTHLY LOYALTY IMPACT (Asymmetric, typography-first card with matte grain & engraved bottom-right contours) -->
+      <section aria-label="Monthly loyalty impact">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="satin-impact-surface relative overflow-hidden rounded-md p-page-margin text-on-aubergine border border-outline-aubergine/70">
+          <!-- Extremely subtle matte grain -->
+          <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.035]" aria-hidden="true">
+            <filter id="impact-matte-grain">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#impact-matte-grain)"></rect>
+          </svg>
+
+          <!-- Fine engraved contour lines concentrated toward the bottom-right corner -->
+          <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 350 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="contour-br-fade" cx="0.92" cy="0.92" r="0.68">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"></stop>
+                <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45"></stop>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+              </radialGradient>
+              <mask id="contour-br-mask">
+                <rect width="350" height="180" fill="url(#contour-br-fade)"></rect>
+              </mask>
+            </defs>
+            <g mask="url(#contour-br-mask)" stroke="#E6D9FF" stroke-width="0.75">
+              <path d="M168 184 C205 142, 268 112, 356 106" stroke-opacity="0.14"></path>
+              <path d="M188 184 C222 148, 280 122, 356 118" stroke-opacity="0.13"></path>
+              <path d="M208 184 C239 154, 291 132, 356 130" stroke-opacity="0.12"></path>
+              <path d="M228 184 C256 160, 303 142, 356 141" stroke-opacity="0.11"></path>
+              <path d="M248 184 C273 166, 314 152, 356 152" stroke-opacity="0.10"></path>
+              <path d="M268 184 C290 171, 324 162, 356 162" stroke-opacity="0.09"></path>
+              <path d="M288 184 C307 176, 334 171, 356 171" stroke-opacity="0.08"></path>
+            </g>
+          </svg>
+
+          <div class="relative z-10 flex flex-col gap-card-padding">
+            <!-- Top Row: Upper-left title, upper-right secondary date -->
+            <div class="flex items-baseline justify-between gap-grid-gap">
+              <span class="font-body text-body-md font-medium text-on-aubergine/90 tracking-tight" data-design-text-token="body-md">Your loyalty impact</span>
+              <span class="font-body text-body-sm text-on-aubergine-muted whitespace-nowrap shrink-0" data-design-text-token="body-sm">{Month} {Year}</span>
+            </div>
+
+            <!-- Asymmetric Left-Aligned Focal Metric & Copy -->
+            <div class="flex flex-col items-start pt-gutter-xs pr-gutter-xl">
+              <span class="font-display impact-hero-num font-bold tabular-nums text-on-aubergine" data-design-text-token="display-hero">0</span>
+              <span class="font-headline text-title-merchant text-on-aubergine mt-grid-gap leading-snug" data-design-text-token="title-merchant">Customers brought back</span>
+              <span class="font-body text-body-sm text-on-aubergine-muted mt-gutter-xs" data-design-text-token="body-sm">Repeat visits this month</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 8. QR PERFORMANCE (Elevated placement & balanced 2x2 editorial analytical layout) -->
+      <section aria-labelledby="heading-qr-performance" class="flex flex-col gap-grid-gap">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-qr-performance" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">QR performance</h2>
+          <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Last 30 days</span>
+        </div>
+
+        <div class="border-y border-subtle-divider divide-y divide-subtle-divider">
+          <!-- Top Summary: QR Page Visits & Join Conversion side-by-side -->
+          <div class="grid grid-cols-2 divide-x divide-subtle-divider">
+            <div class="flex flex-col gap-gutter-xs py-card-padding pr-card-padding">
+              <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">QR page visits</span>
+              <span class="font-display text-display-retention tabular-nums text-heading-text" data-design-text-token="display-retention">0</span>
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Times QR page opened.</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs py-card-padding pl-card-padding">
+              <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Join conversion</span>
+              <span id="qr-conversion-rate" class="font-display text-display-retention tabular-nums text-heading-text" data-design-text-token="display-retention">0%</span>
+              <span id="qr-conversion-sub" class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">0 joined from 0 visits.</span>
+            </div>
+          </div>
+
+          <!-- Bottom Split: Unique Visitors & Joined -->
+          <div class="grid grid-cols-2 divide-x divide-subtle-divider">
+            <div class="flex items-center justify-between py-grid-gap pr-card-padding">
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Unique visitors</span>
+              <span class="font-headline text-title-merchant tabular-nums text-heading-text" data-design-text-token="title-merchant">0</span>
+            </div>
+            <div class="flex items-center justify-between py-grid-gap pl-card-padding">
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Joined</span>
+              <span class="font-headline text-title-merchant tabular-nums text-heading-text" data-design-text-token="title-merchant">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. LOYALTY FUNNEL (Open analytical layout on warm ivory, empty tracks at zero) -->
+      <section aria-labelledby="heading-loyalty-funnel" class="flex flex-col gap-grid-gap pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="heading-loyalty-funnel" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Your loyalty funnel</h2>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Where customers drop off after they join.</p>
+        </div>
+
+        <div class="flex flex-col gap-grid-gap pt-gutter-xs">
+          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
+            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Joined</span>
+            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-0 bg-primary rounded-full"></div>
+            </div>
+            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
+          </div>
+
+          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
+            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Returned</span>
+            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-0 bg-primary rounded-full"></div>
+            </div>
+            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
+          </div>
+
+          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
+            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Earned a reward</span>
+            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-0 bg-primary rounded-full"></div>
+            </div>
+            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
+          </div>
+
+          <div class="grid grid-cols-[116px_1fr_32px] items-center gap-grid-gap">
+            <span class="font-body text-body-md text-heading-text" data-design-text-token="body-md">Used a reward</span>
+            <div class="h-2 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-0 bg-primary rounded-full"></div>
+            </div>
+            <span class="font-headline text-body-md font-bold tabular-nums text-right text-heading-text" data-design-text-token="body-md">0</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. FLOATING CAPSULE BOTTOM NAVIGATION (16px horizontal margins, 16px bottom clearance, 64px compact capsule) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[390px] px-card-padding z-30 pointer-events-none">
+      <nav aria-label="Primary navigation" class="pointer-events-auto w-full h-16 rounded-full bg-surface-white border border-subtle-divider/80 floating-nav-shadow px-gutter-xs">
+        <div class="grid grid-cols-5 items-center h-full">
+          <!-- Home (Selected) -->
+          <button type="button" data-nav="home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">Home</span>
+          </button>
+
+          <!-- Customers -->
+          <button type="button" data-nav="customers" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-secondary-text hover:text-heading-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">Customers</span>
+          </button>
+
+          <!-- Scan (Exact horizontal center, 52px solid brand violet circle, ~5px above visual center) -->
+          <div class="flex flex-col items-center justify-center -mt-3 min-w-0">
+            <button type="button" data-nav="scan" aria-label="Scan" class="inline-flex items-center justify-center w-[52px] h-[52px] rounded-full bg-primary text-on-primary hover:bg-deep-accent-violet active:scale-95 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_scanner</span>
+            </button>
+            <span class="font-label text-label-nav leading-none text-heading-text mt-gutter-xs" data-design-text-token="label-nav">Scan</span>
+          </div>
+
+          <!-- Loyalty -->
+          <button type="button" data-nav="loyalty" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-secondary-text hover:text-heading-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">loyalty</span>
+            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">Loyalty</span>
+          </button>
+
+          <!-- More -->
+          <button type="button" id="btn-nav-more" data-nav="more" class="flex flex-col items-center justify-center gap-gutter-xs min-w-0 min-h-[44px] text-secondary-text hover:text-heading-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+            <span class="font-label text-label-nav leading-none" data-design-text-token="label-nav">More</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- INTERACTIVE BOTTOM SHEET / MODAL OVERLAY (No backdrop-blur, restrained native transition) -->
+    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-deep-aubergine/50 flex items-end justify-center transition-opacity duration-surface-enter">
+      <div id="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full max-w-[390px] rounded-t-xl bg-warm-ivory text-heading-text p-page-margin pb-gutter-xl max-h-[724px] overflow-y-auto border-t border-subtle-divider" data-stitch-vh="max-h-[724px]===max-h-[82vh]">
+        <div class="flex items-center justify-between gap-grid-gap pb-card-padding border-b border-subtle-divider">
+          <h3 id="sheet-title" class="font-headline text-headline-section text-heading-text" data-design-text-token="headline-section">Details</h3>
+          <button type="button" id="btn-close-sheet" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-secondary-text hover:bg-soft-lavender transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="sheet-body" class="pt-card-padding flex flex-col gap-grid-gap"></div>
+      </div>
+    </div>
+
+    <!-- SUBTLE FEEDBACK TOAST -->
+    <div id="toast-banner" hidden role="status" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[350px] rounded bg-deep-aubergine text-on-aubergine px-card-padding py-grid-gap flex items-center justify-between gap-grid-gap border border-outline-aubergine">
+      <span id="toast-message" class="font-body text-body-sm" data-design-text-token="body-sm">Action ready.</span>
+      <button type="button" id="btn-close-toast" aria-label="Dismiss message" class="text-on-aubergine-muted hover:text-on-aubergine">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Reusable Activity Row Template (for populated state demonstration inside View all sheet) -->
+  <template id="tpl-activity-row">
+    <li class="flex items-center justify-between py-grid-gap gap-grid-gap">
+      <div class="flex items-center gap-grid-gap min-w-0">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-lavender text-primary shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px]">loyalty</span>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">{CustomerName}</span>
+          <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">{ActivityDescription}</span>
+        </div>
+      </div>
+      <span class="font-body text-body-sm text-secondary-text tabular-nums shrink-0" data-design-text-token="body-sm">{ActivityTime}</span>
+    </li>
+  </template>
+
+  <script>
+    (function () {
+      const sheetBackdrop = document.getElementById('sheet-backdrop');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetBody = document.getElementById('sheet-body');
+      const btnCloseSheet = document.getElementById('btn-close-sheet');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      const btnCloseToast = document.getElementById('btn-close-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 3200);
+      }
+
+      function openSheet(title, htmlContent) {
+        sheetTitle.textContent = title;
+        sheetBody.innerHTML = htmlContent;
+        sheetBackdrop.hidden = false;
+      }
+
+      function closeSheet() {
+        sheetBackdrop.hidden = true;
+      }
+
+      btnCloseSheet.addEventListener('click', closeSheet);
+      btnCloseToast.addEventListener('click', () => { toastBanner.hidden = true; });
+      sheetBackdrop.addEventListener('click', (e) => {
+        if (e.target === sheetBackdrop) closeSheet();
+      });
+
+      // Safe zero-division conversion helper
+      function computeConversion(joined, visits) {
+        if (!visits || visits <= 0) return '0%';
+        return Math.round((joined / visits) * 100) + '%';
+      }
+      document.getElementById('qr-conversion-rate').textContent = computeConversion(0, 0);
+
+      // 1. Store / Account Switcher
+      document.getElementById('btn-store-switcher').addEventListener('click', () => {
+        openSheet('Store & account', `
+          <div class="flex items-center gap-grid-gap pb-card-padding border-b border-subtle-divider">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-deep-aubergine text-on-aubergine font-headline text-body-md" data-design-text-token="body-md">{Initials}</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-merchant text-heading-text" data-design-text-token="title-merchant">{StoreName}</span>
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">{Name} &middot; {City}, {State}</span>
+              <span class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Store ID: {StoreID}</span>
+            </div>
+          </div>
+          <ul class="divide-y divide-subtle-divider">
+            <li><button type="button" class="w-full text-left py-grid-gap min-h-[44px] font-body text-body-md text-heading-text hover:text-primary" data-design-text-token="body-md">Merchant profile</button></li>
+            <li><button type="button" class="w-full text-left py-grid-gap min-h-[44px] font-body text-body-md text-heading-text hover:text-primary" data-design-text-token="body-md">Store details &amp; hours</button></li>
+          </ul>
+        `);
+      });
+
+      // 2. Notifications
+      document.getElementById('btn-notifications').addEventListener('click', () => {
+        const dot = document.getElementById('notif-unread-dot');
+        openSheet('Notifications', `
+          <p class="font-body text-body-md text-secondary-text py-grid-gap" data-design-text-token="body-md">You have no new notifications.</p>
+          <button type="button" id="toggle-unread-demo" class="self-start inline-flex items-center min-h-[44px] px-card-padding rounded bg-soft-lavender text-heading-text font-label text-label-md">
+            <span data-design-text-token="label-md">${dot.hidden ? 'Preview unread indicator' : 'Clear unread indicator'}</span>
+          </button>
+        `);
+        document.getElementById('toggle-unread-demo').addEventListener('click', () => {
+          dot.hidden = !dot.hidden;
+          closeSheet();
+        });
+      });
+
+      // 3. Reporting Period Selector
+      document.getElementById('btn-period-selector').addEventListener('click', () => {
+        const current = document.getElementById('period-label').textContent;
+        const periods = [
+          { label: 'Last 7 days', axis: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
+          { label: 'Last 30 days', axis: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'Now'] },
+          { label: '{DateRange}', axis: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'] }
+        ];
+        openSheet('Reporting period', `
+          <ul class="divide-y divide-subtle-divider">
+            ${periods.map((p, idx) => `
+              <li>
+                <button type="button" data-period-idx="${idx}" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap text-left font-body text-body-md ${current === p.label ? 'text-primary font-semibold' : 'text-heading-text'}">
+                  <span data-design-text-token="body-md">${p.label}</span>
+                  ${current === p.label ? '<span class="material-symbols-outlined text-[20px] text-primary">check</span>' : ''}
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        `);
+        sheetBody.querySelectorAll('[data-period-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = periods[Number(btn.getAttribute('data-period-idx'))];
+            document.getElementById('period-label').textContent = p.label;
+            const texts = document.querySelectorAll('#chart-axis-labels text');
+            p.axis.forEach((lbl, i) => { if (texts[i]) texts[i].textContent = lbl; });
+            closeSheet();
+          });
+        });
+      });
+
+      // 4. All Groups & Retention Cards
+      function openAllGroups(highlight) {
+        openSheet('Bring them back', `
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">All three customer retention groups for {StoreName}.</p>
+          <div class="flex flex-col gap-grid-gap">
+            <div class="matte-lavender-surface rounded-md p-card-padding flex items-center justify-between ${highlight === 'one-stamp-away' ? 'ring-2 ring-primary' : ''}">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">One stamp away</span>
+                <span class="font-body text-body-sm text-heading-text/75" data-design-text-token="body-sm">No return in 7+ days.</span>
+              </div>
+              <span class="font-display text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+            </div>
+            <div class="matte-sand-surface rounded-md p-card-padding flex items-center justify-between ${highlight === 'no-visit-14-days' ? 'ring-2 ring-primary' : ''}">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">No visit in 14 days</span>
+                <span class="font-body text-body-sm text-heading-text/75" data-design-text-token="body-sm">14+ days since last visit.</span>
+              </div>
+              <span class="font-display text-headline-metric tabular-nums text-heading-text" data-design-text-token="headline-metric">0</span>
+            </div>
+            <div class="rounded-md border border-subtle-divider p-card-padding flex items-center justify-between">
+              <div class="flex flex-col gap-gutter-xs pr-grid-gap">
+                <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Joined, no second visit</span>
+                <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Customers who joined but have not made a second visit.</span>
+              </div>
+              <span class="font-display text-headline-metric tabular-nums text-heading-text shrink-0" data-design-text-token="headline-metric">0</span>
+            </div>
+          </div>
+        `);
+      }
+
+      document.getElementById('btn-all-groups').addEventListener('click', () => openAllGroups(null));
+      document.querySelectorAll('[data-retention-group]').forEach((card) => {
+        card.addEventListener('click', () => openAllGroups(card.getAttribute('data-retention-group')));
+      });
+
+      // 5. Recent Activity Expanded View (with reusable placeholder row demonstration)
+      document.getElementById('btn-view-all-activity').addEventListener('click', () => {
+        const tpl = document.getElementById('tpl-activity-row').content.cloneNode(true);
+        const container = document.createElement('ul');
+        container.className = 'divide-y divide-subtle-divider';
+        container.appendChild(tpl);
+
+        openSheet('Recent activity', `
+          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">No activity yet. Share your join QR to get your first members.</p>
+          <div class="pt-grid-gap border-t border-subtle-divider">
+            <span class="font-label text-label-md text-secondary-text block mb-component-gap" data-design-text-token="label-md">Populated row component structure</span>
+            <div id="activity-template-mount"></div>
+          </div>
+        `);
+        document.getElementById('activity-template-mount').appendChild(container);
+      });
+
+      // 6. Getting Started: Stamp card setup & Tutorial launch / dismissal
+      document.getElementById('btn-setup-stamp-card').addEventListener('click', () => {
+        openSheet('Set up your stamp card', `
+          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Pick a store type and configure your campaign and wallet pass for {StoreName}.</p>
+          <div class="rounded-md bg-soft-lavender p-card-padding flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-md font-semibold text-heading-text" data-design-text-token="body-md">Reward: {RewardName}</span>
+            <span class="font-body text-body-sm text-heading-text/75" data-design-text-token="body-sm">Configure stamps required, Apple &amp; Google Wallet pass branding.</span>
+          </div>
+          <button type="button" id="btn-confirm-setup" class="inline-flex items-center justify-center min-h-[44px] px-page-margin rounded bg-primary text-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Open Loyalty setup</span>
+          </button>
+        `);
+        document.getElementById('btn-confirm-setup').addEventListener('click', () => {
+          closeSheet();
+          showToast('Opening Loyalty campaign setup.');
+        });
+      });
+
+      function openTutorial() {
+        openSheet('Dashboard tutorial', `
+          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Learn how to set rewards, share your QR and scan customer visits.</p>
+          <div class="rounded-md bg-deep-aubergine text-on-aubergine p-page-margin flex items-center justify-center min-h-[140px]">
+            <span class="material-symbols-outlined text-[40px] text-chart-lavender" aria-hidden="true">play_circle</span>
+          </div>
+        `);
+      }
+
+      document.getElementById('btn-launch-tutorial').addEventListener('click', openTutorial);
+      document.getElementById('btn-dismiss-tutorial').addEventListener('click', () => {
+        document.getElementById('onboarding-tutorial-row').hidden = true;
+        showToast('Tutorial dismissed.');
+      });
+
+      // 7. Top App Bar Reviews
+      document.getElementById('btn-reviews').addEventListener('click', () => {
+        openSheet('Reviews', `
+          <div class="flex items-center justify-between border-b border-subtle-divider pb-card-padding">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-display-retention tabular-nums text-heading-text" data-design-text-token="display-retention">0</span>
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Customer reviews for {StoreName}</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-primary" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">reviews</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">No reviews yet. Customers can leave a review after their visit.</p>
+        `);
+      });
+
+      // 8. Bottom Navigation & More Menu
+      document.getElementById('btn-nav-more').addEventListener('click', () => {
+        openSheet('More', `
+          <ul class="divide-y divide-subtle-divider">
+            <li><button type="button" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap font-body text-body-md text-heading-text hover:text-primary"><span data-design-text-token="body-md">Reviews</span><span class="material-symbols-outlined text-[20px] text-secondary-text">chevron_right</span></button></li>
+            <li><button type="button" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap font-body text-body-md text-heading-text hover:text-primary"><span data-design-text-token="body-md">Analytics</span><span class="material-symbols-outlined text-[20px] text-secondary-text">chevron_right</span></button></li>
+            <li><button type="button" class="w-full flex items-center justify-between min-h-[44px] py-grid-gap font-body text-body-md text-heading-text hover:text-primary"><span data-design-text-token="body-md">Store profile &amp; account</span><span class="material-symbols-outlined text-[20px] text-secondary-text">chevron_right</span></button></li>
+          </ul>
+        `);
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((navBtn) => {
+        const dest = navBtn.getAttribute('data-nav');
+        if (dest === 'home' || dest === 'more') return;
+        navBtn.addEventListener('click', () => {
+          showToast('Navigates to ' + dest.charAt(0).toUpperCase() + dest.slice(1) + '.');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
